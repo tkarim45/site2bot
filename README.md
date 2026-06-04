@@ -127,7 +127,7 @@ Adds a microphone to the web UI — speak your question, [faster-whisper](https:
 PRs welcome. Good first issues: `robots.txt` support, sitemap.xml discovery, PDF ingestion, more embedding models.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/site2bot
+git clone https://github.com/tkarim45/site2bot
 cd site2bot
 pip install -e ".[dev]"
 pytest
