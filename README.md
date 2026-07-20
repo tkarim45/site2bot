@@ -13,7 +13,7 @@ pip install site2bot
 site2bot docs.python.org
 ```
 
-That's it. Your browser opens a chatbot that answers questions about the site — running **100% on your machine**.
+That's it. Your browser opens a chatbot that answers questions about the site, running **100% on your machine**.
 
 <!-- TODO: add demo GIF here -->
 
@@ -25,11 +25,11 @@ That's it. Your browser opens a chatbot that answers questions about the site �
 
 Every "chat with your data" tool wants an OpenAI key, a cloud vector database, and your data on someone else's server. site2bot wants none of that:
 
-- 🔑 **No API keys** — uses [Ollama](https://ollama.com) for generation, local embeddings for search
-- 🏠 **Fully local** — your crawled data never leaves your machine
-- 🗃️ **No vector database** — for one website, plain numpy is instant. Zero infra.
-- 🧱 **No LangChain** — ~600 lines of readable Python you can actually understand
-- 🛡️ **Grounded answers only** — refuses to answer when the site doesn't contain the answer, instead of hallucinating
+- 🔑 **No API keys**, uses [Ollama](https://ollama.com) for generation, local embeddings for search
+- 🏠 **Fully local**, your crawled data never leaves your machine
+- 🗃️ **No vector database**, for one website, plain numpy is instant. Zero infra.
+- 🧱 **No LangChain**, ~600 lines of readable Python you can actually understand
+- 🛡️ **Grounded answers only**, refuses to answer when the site doesn't contain the answer, instead of hallucinating
 
 ## Quickstart
 
@@ -51,7 +51,7 @@ pip install site2bot
 site2bot https://docs.astral.sh/uv/
 ```
 
-site2bot crawls the site (politely, same-domain only), builds a local search index, and opens a chat UI at `http://localhost:7860`. The index is cached in `~/.site2bot/` — the second launch is instant.
+site2bot crawls the site (politely, same-domain only), builds a local search index, and opens a chat UI at `http://localhost:7860`. The index is cached in `~/.site2bot/`, the second launch is instant.
 
 ## Usage
 
@@ -94,7 +94,7 @@ site2bot example.com --backend openai --model llama-3.3-70b-versatile
 pip install "site2bot[voice]"
 ```
 
-Adds a microphone to the web UI — speak your question, [faster-whisper](https://github.com/SYSTRAN/faster-whisper) transcribes it locally.
+Adds a microphone to the web UI, speak your question, [faster-whisper](https://github.com/SYSTRAN/faster-whisper) transcribes it locally.
 
 ## How it works
 
@@ -105,22 +105,22 @@ Adds a microphone to the web UI — speak your question, [faster-whisper](https:
  You ──▶ question ──▶ top-k cosine search ──▶ grounded prompt ──▶ Ollama ──▶ answer + sources
 ```
 
-1. **Crawl** — polite BFS over the domain, strips nav/footer/script noise, keeps headings + paragraphs
-2. **Chunk** — recursive splitting with overlap, source URL kept per chunk
-3. **Embed** — `all-MiniLM-L6-v2` locally (~90 MB, downloads once)
-4. **Search** — cosine similarity in numpy; a website is small, you don't need Pinecone
-5. **Generate** — retrieved chunks + chat history → guardrailed prompt → local LLM, streamed
-6. **Refuse** — if no chunk scores above the relevance threshold, it says it doesn't know
+1. **Crawl**, polite BFS over the domain, strips nav/footer/script noise, keeps headings + paragraphs
+2. **Chunk**, recursive splitting with overlap, source URL kept per chunk
+3. **Embed**, `all-MiniLM-L6-v2` locally (~90 MB, downloads once)
+4. **Search**, cosine similarity in numpy; a website is small, you don't need Pinecone
+5. **Generate**, retrieved chunks + chat history → guardrailed prompt → local LLM, streamed
+6. **Refuse**, if no chunk scores above the relevance threshold, it says it doesn't know
 
 ## FAQ
 
 **Does it work offline?** Yes, after the first run (embedding model + Ollama model are cached).
 
-**How big a site can it handle?** Thousands of pages are fine — numpy search over 50k chunks is still milliseconds. Crank `--pages`.
+**How big a site can it handle?** Thousands of pages are fine, numpy search over 50k chunks is still milliseconds. Crank `--pages`.
 
 **Does it respect websites?** Same-domain only, 0.5 s delay between requests, identifies itself with a clear User-Agent, skips binary files.
 
-**Why not LangChain/LlamaIndex?** For this job they add hundreds of dependencies and deprecation churn. The whole pipeline is ~600 lines here — read it.
+**Why not LangChain/LlamaIndex?** For this job they add hundreds of dependencies and deprecation churn. The whole pipeline is ~600 lines here, read it.
 
 ## Contributing
 
