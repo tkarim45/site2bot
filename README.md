@@ -21,6 +21,13 @@ That's it. Your browser opens a chatbot that answers questions about the site, r
 
 ---
 
+
+## Architecture
+
+![architecture](docs/assets/architecture.png)
+
+*Interactive/exportable version: [`docs/assets/architecture.html`](docs/assets/architecture.html).*
+
 ## Why?
 
 Every "chat with your data" tool wants an OpenAI key, a cloud vector database, and your data on someone else's server. site2bot wants none of that:
