@@ -185,71 +185,98 @@
     <div class="header"><div class="header-row"><div class="pulse-dot"></div>
       <h1>site2bot — Architecture</h1>
       <div class="toolbar"><div class="toolbar-actions"><button onclick="copyAsImage(this)">📋 Copy</button><button onclick="downloadPNG(this)">🖼️ PNG</button><button onclick="downloadPDF(this)">📄 PDF</button></div><button class="toolbar-toggle" onclick="this.parentElement.classList.toggle('expanded')">⋯</button></div>
-    </div><p class="subtitle">Turn any website into a local AI chatbot — one command, no API keys, fully offline. Crawl → chunk → local embeddings → retrieve → local LLM.</p></div>
-    <div class="diagram-container"><svg viewBox="0 0 1280 600">
+    </div><p class="subtitle">Turn any website into a local AI chatbot. One command, no API keys, running 100% on your machine. About 600 lines of readable Python with no LangChain and no vector database.</p></div>
+    <div class="diagram-container"><svg viewBox="0 0 1360 755">
 <defs><marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/></marker><marker id="loop" markerWidth="11" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0, 11 4, 0 8" fill="#22d3ee"/></marker><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/></pattern></defs>
-<rect width="1280" height="600" fill="url(#grid)"/>
-<rect x="24" y="150" width="830" height="300" rx="12" fill="rgba(52,211,153,0.04)" stroke="#34d399" stroke-width="1" stroke-dasharray="8,4"/>
-<text x="38" y="168" fill="#34d399" font-size="10" font-weight="600">① INGEST  ·  crawl → embed → store (offline)</text>
-<rect x="880" y="150" width="376" height="300" rx="12" fill="rgba(251,191,36,0.04)" stroke="#fbbf24" stroke-width="1" stroke-dasharray="8,4"/>
-<text x="894" y="168" fill="#fbbf24" font-size="10" font-weight="600">② CHAT  ·  local, no API keys</text>
-<line x1="215" y1="126" x2="250" y2="126" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<line x1="335" y1="157" x2="335" y2="228" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<line x1="420" y1="259" x2="455" y2="259" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<line x1="540" y1="228" x2="540" y2="157" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<path d="M 215 391 C 459 391, 459 290, 702 290" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<path d="M 625 126 C 664 126, 664 228, 702 228" fill="none" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<text x="664" y="172" fill="#94a3b8" font-size="8.5" text-anchor="middle">context</text>
-<line x1="830" y1="259" x2="867" y2="259" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<text x="848" y="254" fill="#94a3b8" font-size="8.5" text-anchor="middle">grounded</text>
-<rect x="45" y="95" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="45" y="95" width="170" height="62" rx="7" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="130" y="115" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Website URL</text>
-<text x="130" y="131" fill="#94a3b8" font-size="9" text-anchor="middle">one command</text>
-<rect x="250" y="95" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="250" y="95" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="335" y="115" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Crawl</text>
-<text x="335" y="131" fill="#94a3b8" font-size="9" text-anchor="middle">fetch pages</text>
-<rect x="250" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="250" y="228" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="335" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Chunk</text>
-<text x="335" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">split text</text>
-<rect x="455" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="455" y="228" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="540" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Local Embeddings</text>
-<text x="540" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">numpy</text>
-<rect x="455" y="95" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="455" y="95" width="170" height="62" rx="7" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
-<text x="540" y="115" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Vector Store</text>
-<text x="540" y="131" fill="#94a3b8" font-size="9" text-anchor="middle">in-memory</text>
-<rect x="45" y="360" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="45" y="360" width="170" height="62" rx="7" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="130" y="380" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Question</text>
-<text x="130" y="396" fill="#94a3b8" font-size="9" text-anchor="middle">from the user</text>
-<rect x="660" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="660" y="228" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="745" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Retrieve</text>
-<text x="745" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">cosine</text>
-<rect x="867" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="867" y="228" width="170" height="62" rx="7" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
-<text x="952" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Ollama</text>
-<text x="952" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">local LLM · offline</text>
-<text x="40" y="572" fill="#fff" font-size="10" font-weight="600">Legend</text>
-<rect x="106" y="563" width="15" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/>
-<text x="126" y="572" fill="#94a3b8" font-size="8.5">Frontend/UI</text>
-<rect x="223" y="563" width="15" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
-<text x="243" y="572" fill="#94a3b8" font-size="8.5">Backend</text>
-<rect x="312" y="563" width="15" height="10" rx="2" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1"/>
-<text x="332" y="572" fill="#94a3b8" font-size="8.5">Data/Index</text>
-<rect x="422" y="563" width="15" height="10" rx="2" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1"/>
-<text x="442" y="572" fill="#94a3b8" font-size="8.5">Model/Cloud</text>
-<rect x="539" y="563" width="15" height="10" rx="2" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1"/>
-<text x="559" y="572" fill="#94a3b8" font-size="8.5">Safety/Gate</text>
-<rect x="656" y="563" width="15" height="10" rx="2" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1"/>
-<text x="676" y="572" fill="#94a3b8" font-size="8.5">Pipeline</text>
+<rect width="1360" height="755" fill="url(#grid)"/>
+<rect x="89" y="59" width="1182" height="158" rx="12" fill="rgba(52,211,153,0.04)" stroke="#34d399" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="103" y="78" fill="#34d399" font-size="10" font-weight="600">① INDEX THE SITE</text>
+<rect x="83" y="299" width="1188" height="158" rx="12" fill="rgba(167,139,250,0.04)" stroke="#a78bfa" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="97" y="318" fill="#a78bfa" font-size="10" font-weight="600">② ASK IT SOMETHING</text>
+<rect x="78" y="529" width="626" height="158" rx="12" fill="rgba(34,211,238,0.04)" stroke="#22d3ee" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="92" y="548" fill="#22d3ee" font-size="10" font-weight="600">③ THE ANSWER</text>
+<line x1="265" y1="150" x2="428" y2="150" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="347" y="143" fill="#cbd5e1" font-size="8.5" text-anchor="middle">site2bot &lt;url&gt;</text>
+<line x1="612" y1="150" x2="766" y2="150" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="689" y="143" fill="#cbd5e1" font-size="8.5" text-anchor="middle">clean text</text>
+<line x1="934" y1="150" x2="1095" y2="150" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="1014" y="143" fill="#cbd5e1" font-size="8.5" text-anchor="middle">chunks</text>
+<line x1="1170" y1="191" x2="1170" y2="349" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="1201" y="273" fill="#cbd5e1" font-size="8.5" text-anchor="middle">vectors</text>
+<line x1="1095" y1="390" x2="925" y2="390" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="1010" y="383" fill="#cbd5e1" font-size="8.5" text-anchor="middle">question</text>
+<line x1="775" y1="390" x2="606" y2="390" stroke="#fb7185" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="691" y="383" fill="#cbd5e1" font-size="8.5" text-anchor="middle">top-k</text>
+<line x1="434" y1="390" x2="271" y2="390" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="352" y="383" fill="#cbd5e1" font-size="8.5" text-anchor="middle">grounded</text>
+<line x1="190" y1="431" x2="190" y2="579" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="223" y="508" fill="#cbd5e1" font-size="8.5" text-anchor="middle">streamed</text>
+<line x1="276" y1="620" x2="522" y2="620" stroke="#fb7185" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="399" y="613" fill="#cbd5e1" font-size="8.5" text-anchor="middle">or</text>
+<rect x="115" y="116" width="150" height="67" rx="7" fill="#0f172a"/>
+<rect x="115" y="116" width="150" height="67" rx="7" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="190" y="138" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Any URL</text>
+<text x="190" y="156" fill="#94a3b8" font-size="9.0" text-anchor="middle">one command, no keys</text>
+<rect x="428" y="109" width="183" height="82" rx="7" fill="#0f172a"/>
+<rect x="428" y="109" width="183" height="82" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="520" y="131" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Crawler</text>
+<text x="520" y="149" fill="#94a3b8" font-size="9.0" text-anchor="middle">polite BFS, same-domain</text>
+<text x="520" y="164" fill="#94a3b8" font-size="9.0" text-anchor="middle">strips nav / footer / script</text>
+<rect x="766" y="109" width="167" height="82" rx="7" fill="#0f172a"/>
+<rect x="766" y="109" width="167" height="82" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="850" y="131" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Chunker</text>
+<text x="850" y="149" fill="#94a3b8" font-size="9.0" text-anchor="middle">recursive split + overlap</text>
+<text x="850" y="164" fill="#94a3b8" font-size="9.0" text-anchor="middle">source URL per chunk</text>
+<rect x="1095" y="109" width="151" height="82" rx="7" fill="#0f172a"/>
+<rect x="1095" y="109" width="151" height="82" rx="7" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="1170" y="131" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Local Embeddings</text>
+<text x="1170" y="149" fill="#94a3b8" font-size="9.0" text-anchor="middle">all-MiniLM-L6-v2</text>
+<text x="1170" y="164" fill="#94a3b8" font-size="9.0" text-anchor="middle">~90 MB, downloads once</text>
+<rect x="109" y="349" width="162" height="82" rx="7" fill="#0f172a"/>
+<rect x="109" y="349" width="162" height="82" rx="7" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="190" y="371" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Ollama llama3.2</text>
+<text x="190" y="389" fill="#94a3b8" font-size="9.0" text-anchor="middle">local · streamed</text>
+<text x="190" y="404" fill="#94a3b8" font-size="9.0" text-anchor="middle">or any OpenAI-compatible</text>
+<rect x="434" y="349" width="172" height="82" rx="7" fill="#0f172a"/>
+<rect x="434" y="349" width="172" height="82" rx="7" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.5"/>
+<text x="520" y="371" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Grounded Prompt</text>
+<text x="520" y="389" fill="#94a3b8" font-size="9.0" text-anchor="middle">retrieved chunks + history</text>
+<text x="520" y="404" fill="#94a3b8" font-size="9.0" text-anchor="middle">guardrailed</text>
+<rect x="775" y="356" width="150" height="67" rx="7" fill="#0f172a"/>
+<rect x="775" y="356" width="150" height="67" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="850" y="378" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">top-k Cosine</text>
+<text x="850" y="396" fill="#94a3b8" font-size="9.0" text-anchor="middle">a website is small</text>
+<rect x="1095" y="349" width="150" height="82" rx="7" fill="#0f172a"/>
+<rect x="1095" y="349" width="150" height="82" rx="7" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="1170" y="371" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">numpy index</text>
+<text x="1170" y="389" fill="#94a3b8" font-size="9.0" text-anchor="middle">~/.site2bot/ · cached</text>
+<text x="1170" y="404" fill="#94a3b8" font-size="9.0" text-anchor="middle">no vector database</text>
+<rect x="104" y="579" width="172" height="82" rx="7" fill="#0f172a"/>
+<rect x="104" y="579" width="172" height="82" rx="7" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="190" y="601" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Chat UI</text>
+<text x="190" y="619" fill="#94a3b8" font-size="9.0" text-anchor="middle">localhost:7860 or terminal</text>
+<text x="190" y="634" fill="#94a3b8" font-size="9.0" text-anchor="middle">answer + sources</text>
+<rect x="522" y="579" width="156" height="82" rx="7" fill="#0f172a"/>
+<rect x="522" y="579" width="156" height="82" rx="7" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.5"/>
+<text x="600" y="601" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Refuses to guess</text>
+<text x="600" y="619" fill="#94a3b8" font-size="9.0" text-anchor="middle">no chunk over threshold</text>
+<text x="600" y="634" fill="#94a3b8" font-size="9.0" text-anchor="middle">→ says it doesn't know</text>
+<text x="40" y="727" fill="#fff" font-size="10" font-weight="600">Legend</text>
+<rect x="106" y="718" width="15" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/>
+<text x="126" y="727" fill="#94a3b8" font-size="8.5">Frontend/UI</text>
+<rect x="210.1" y="718" width="15" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
+<text x="230.1" y="727" fill="#94a3b8" font-size="8.5">Backend</text>
+<rect x="293.79999999999995" y="718" width="15" height="10" rx="2" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1"/>
+<text x="313.79999999999995" y="727" fill="#94a3b8" font-size="8.5">Data/Index</text>
+<rect x="392.79999999999995" y="718" width="15" height="10" rx="2" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1"/>
+<text x="412.79999999999995" y="727" fill="#94a3b8" font-size="8.5">Model/Cloud</text>
+<rect x="496.9" y="718" width="15" height="10" rx="2" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1"/>
+<text x="516.9" y="727" fill="#94a3b8" font-size="8.5">Eval/Gate</text>
+<rect x="590.8" y="718" width="15" height="10" rx="2" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1"/>
+<text x="610.8" y="727" fill="#94a3b8" font-size="8.5">External</text>
 </svg></div>
-    <div class="cards"><div class="card"><div class="card-header"><div class="card-dot emerald"></div><h3>Ingest</h3></div><ul><li>• crawl a website from one command</li><li>• chunk the text</li><li>• local embeddings (numpy) → in-memory store</li></ul></div><div class="card"><div class="card-header"><div class="card-dot amber"></div><h3>Chat</h3></div><ul><li>• retrieve relevant chunks by cosine</li><li>• answer with a local Ollama model</li><li>• no API keys, fully offline</li></ul></div><div class="card"><div class="card-header"><div class="card-dot cyan"></div><h3>Tiny</h3></div><ul><li>• ~600 LOC of pure Python</li><li>• published on PyPI</li><li>• runs entirely on your machine</li></ul></div></div>
-    <p class="footer">site2bot · Ollama · local embeddings · numpy · ~600 LOC pure Python</p>
+    <div class="cards"><div class="card"><div class="card-header"><div class="card-dot emerald"></div><h3>What it deliberately does NOT need</h3></div><ul><li>• no API keys: Ollama for generation, local embeddings for search</li><li>• no cloud: the crawled data never leaves the machine</li><li>• no vector database: for one website, plain numpy cosine is instant, and search over 50k chunks is still milliseconds</li><li>• no LangChain: about 600 lines you can actually read</li><li>• works offline after the first run, since both the embedding model and the Ollama model are cached</li></ul></div><div class="card"><div class="card-header"><div class="card-dot violet"></div><h3>The pipeline, in six steps</h3></div><ul><li>• crawl: polite BFS over the same domain, stripping nav, footer and script noise while keeping headings and paragraphs</li><li>• chunk: recursive splitting with overlap, keeping the source URL on every chunk so answers can cite</li><li>• embed: all-MiniLM-L6-v2 locally, about 90 MB, downloaded once and cached in ~/.site2bot/</li><li>• search, then assemble a guardrailed prompt from the retrieved chunks plus chat history</li><li>• generate through a local LLM, streamed, with sources attached</li></ul></div><div class="card"><div class="card-header"><div class="card-dot cyan"></div><h3>Grounded means it will refuse</h3></div><ul><li>• if no chunk scores above the relevance threshold, it says it does not know rather than hallucinating</li><li>• that refusal is the feature: the alternative is a confident wrong answer about someone's documentation</li><li>• the second launch is instant because the index is cached; --reindex forces a re-crawl</li><li>• --backend openai points it at any OpenAI-compatible API (Groq, Together, vLLM, llama.cpp server), and an optional extra adds local faster-whisper voice input</li></ul></div></div>
+    <p class="footer">site2bot · Ollama · all-MiniLM-L6-v2 local embeddings · numpy cosine · ~600 lines · published on PyPI</p>
   </div>
 <script>
     async function copyAsImage(btn) {
